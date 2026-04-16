@@ -147,8 +147,8 @@ const ClientPage = ({ initialCampaign, tenantId, campaignId, audiences }: Props)
           <Button onClick={returnToCampaigns} variant="destructive">
             Cancel
           </Button>
-          {((isNewCampaign && !user.permissions.includes(getStringPermission({ action: 'create', feature: 'campaign', tenantId }))) ||
-            (!isNewCampaign && !user.permissions.includes(getStringPermission({ action: 'update', feature: 'campaign', tenantId })))) && (
+          {((isNewCampaign && user.permissions.includes(getStringPermission({ action: 'create', feature: 'campaign', tenantId }))) ||
+            (!isNewCampaign && user.permissions.includes(getStringPermission({ action: 'update', feature: 'campaign', tenantId })))) && (
             <Button disabled={!!userMadeChange || !sumVariationTrafficsIs100} onClick={handleOnSave} variant="default">
               Save Campaign
             </Button>

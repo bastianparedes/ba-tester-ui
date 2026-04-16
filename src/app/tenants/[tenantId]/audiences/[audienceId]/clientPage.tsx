@@ -65,7 +65,8 @@ const ClientPage = ({ initialAudience, tenantId, trackEvents }: Props) => {
         />
       </div>
 
-      <Requirements requirements={audience.requirements} setAudience={setAudience} trackEvents={trackEvents} />
+      {trackEvents.length > 0 && <Requirements requirements={audience.requirements} setAudience={setAudience} trackEvents={trackEvents} />}      
+
       <div className="mt-8 flex justify-end gap-4">
         <Button onClick={returnToAudiences} variant="destructive">
           Cancel

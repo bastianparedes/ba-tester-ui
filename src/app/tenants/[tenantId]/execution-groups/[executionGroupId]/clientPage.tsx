@@ -246,8 +246,8 @@ const ClientPage = ({ initialExecutionGroup, initialCampaigns, tenantId, executi
           <Button onClick={returnToExecutionGroups} variant="destructive">
             {translation.executionGroup.cancel}
           </Button>
-          {((isNewExecutionGroup && !user.permissions.includes(getStringPermission({ action: 'create', feature: 'execution-group', tenantId }))) ||
-            (!isNewExecutionGroup && !user.permissions.includes(getStringPermission({ action: 'update', feature: 'execution-group', tenantId })))) && (
+          {((isNewExecutionGroup && user.permissions.includes(getStringPermission({ action: 'create', feature: 'execution-group', tenantId }))) ||
+            (!isNewExecutionGroup && user.permissions.includes(getStringPermission({ action: 'update', feature: 'execution-group', tenantId })))) && (
             <Button disabled={!!userMadeChange} onClick={handleOnSave} variant="default">
               {translation.executionGroup.save}
             </Button>

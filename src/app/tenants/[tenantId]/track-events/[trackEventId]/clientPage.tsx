@@ -190,8 +190,8 @@ const ClientPage = ({ initialTrackEvent, tenantId, trackEventId }: Props) => {
           <Button onClick={returnToTrackEvents} variant="destructive">
             Cancel
           </Button>
-          {((isNewTrackEvent && !user.permissions.includes(getStringPermission({ action: 'create', feature: 'track-event', tenantId }))) ||
-            (!isNewTrackEvent && !user.permissions.includes(getStringPermission({ action: 'update', feature: 'track-event', tenantId })))) && (
+          {((isNewTrackEvent && user.permissions.includes(getStringPermission({ action: 'create', feature: 'track-event', tenantId }))) ||
+            (!isNewTrackEvent && user.permissions.includes(getStringPermission({ action: 'update', feature: 'track-event', tenantId })))) && (
             <Button disabled={!!userMadeChange || !getDataIsValidJavascript} onClick={handleOnSave} variant="default">
               Save track event
             </Button>
